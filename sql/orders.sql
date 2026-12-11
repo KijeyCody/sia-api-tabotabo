@@ -1,0 +1,22 @@
+CREATE TABLE public.orders (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+
+
+    user _id UUID NOT NULL,
+    REFERENCES outh.users(id)
+    ON DELETE RESTRICT,
+
+
+    total_amount NUMERIC(10, 2) NOT NULL,
+    CHECK (total_amount >= 0),
+
+
+    status VARCHAR(50) NOT NULL DEFAULT 'pending',  
+    CHECK (status IN (
+        'pending', 
+        'processing', 
+        'completed', 
+        'cancelled'
+    )),
+    
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
